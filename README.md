@@ -10,3 +10,10 @@ RUN: python3 calculator.py
 chmod +x run.sh
 ./run.sh
 Stop with crtl+C
+
+## Pre-commit hook
+The hook in `hooks/pre-commit` runs `bash check.sh` before every commit.
+After cloning, enable it with:
+    chmod +x hooks/pre-commit
+    git config core.hooksPath hooks
+The sccm-4910 Python environment (with pytest) must be active.
