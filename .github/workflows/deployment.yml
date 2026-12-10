@@ -51,12 +51,12 @@ jobs :
           sha256sum calculator - source . zip calculator - image . tar > SHA256SUMS
 # Upload checksums last . The watcher waits until all assets exist and match .
       - name : Add artefacts to the existing release
-          uses : softprops / action - gh - release@v3
-          with :
-            tag_name : $ {{ env . VERSION }}
-            files : |
-              calculator - source . zip
-              calculator - image . tar
-              SHA256SUMS
-            preserve_order : true
-            fail_on_unmatched_files : true
+        uses : softprops / action - gh - release@v3
+        with :
+          tag_name : $ {{ env . VERSION }}
+          files : |
+            calculator - source . zip
+            calculator - image . tar
+            SHA256SUMS
+          preserve_order : true
+          fail_on_unmatched_files : true
