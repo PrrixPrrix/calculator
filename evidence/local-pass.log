@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/wnuklipk/h-drive/calculator
+collected 13 items
+
+test_batch_calculator.py .......                                         [ 53%]
+test_calculator.py ......                                                [100%]
+
+============================== 13 passed in 0.08s ==============================

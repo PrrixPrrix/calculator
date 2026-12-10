@@ -1,0 +1,125 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/wnuklipk/h-drive/calculator
+collected 13 items
+
+test_batch_calculator.py FFFFFF.                                         [ 53%]
+test_calculator.py ......                                                [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_four_operations _____________________________
+
+    def test_four_operations():
+>       check_ok(("add", "7", "4"), 11)
+
+test_batch_calculator.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_batch_calculator.py:8: in check_ok
+    status, result, error = process_calculation(*row)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = 'add', a_text = '7', b_text = '4'
+
+    def process_calculation(operation, a_text, b_text):
+    
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:12: NotImplementedError
+___________________________ test_whitespace_and_zero ___________________________
+
+    def test_whitespace_and_zero():
+>       check_ok(("  add ", " 0 ", " 2.25 "), 2.25)
+
+test_batch_calculator.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_batch_calculator.py:8: in check_ok
+    status, result, error = process_calculation(*row)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = '  add ', a_text = ' 0 ', b_text = ' 2.25 '
+
+    def process_calculation(operation, a_text, b_text):
+    
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:12: NotImplementedError
+____________________________ test_unknown_operation ____________________________
+
+    def test_unknown_operation():
+>       assert process_calculation("Add", "1", "2") == ("ERROR", "", "UNKNOWN_OPERATION")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = 'Add', a_text = '1', b_text = '2'
+
+    def process_calculation(operation, a_text, b_text):
+    
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:12: NotImplementedError
+_____________________________ test_invalid_number ______________________________
+
+    def test_invalid_number():
+>       assert process_calculation("add", "", "2") == ("ERROR", "", "INVALID_NUMBER")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = 'add', a_text = '', b_text = '2'
+
+    def process_calculation(operation, a_text, b_text):
+    
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:12: NotImplementedError
+____________________________ test_division_by_zero _____________________________
+
+    def test_division_by_zero():
+>       assert process_calculation("divide", "5", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = 'divide', a_text = '5', b_text = '0'
+
+    def process_calculation(operation, a_text, b_text):
+    
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:12: NotImplementedError
+_____________________________ test_error_priority ______________________________
+
+    def test_error_priority():
+>       assert process_calculation("bad", "x", "0") == ("ERROR", "", "UNKNOWN_OPERATION")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = 'bad', a_text = 'x', b_text = '0'
+
+    def process_calculation(operation, a_text, b_text):
+    
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:12: NotImplementedError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_four_operations - NotImplementedError: ...
+FAILED test_batch_calculator.py::test_whitespace_and_zero - NotImplementedErr...
+FAILED test_batch_calculator.py::test_unknown_operation - NotImplementedError...
+FAILED test_batch_calculator.py::test_invalid_number - NotImplementedError: C...
+FAILED test_batch_calculator.py::test_division_by_zero - NotImplementedError:...
+FAILED test_batch_calculator.py::test_error_priority - NotImplementedError: C...
+========================= 6 failed, 7 passed in 0.14s ==========================
