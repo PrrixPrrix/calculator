@@ -22,3 +22,6 @@ bash check.sh
 python3 batch_runner.py
 podman  build -t calculator-batch:1.0
 bash scripts/smoke_test.sh calculator:ci
+
+Python 3.12.3
+Podman 4.9.3
