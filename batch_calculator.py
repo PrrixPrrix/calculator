@@ -24,3 +24,4 @@ def process_calculation(operation, a_text, b_text):
 
     return("OK", operations[op](a, b), "")
 
+    raise NotImplementedError("Complete process_calculation for the coursework")
