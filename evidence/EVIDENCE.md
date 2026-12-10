@@ -1,19 +1,3 @@
-# Coursework evidence
-
-Use these headings to organise your own results and explanations. Replace
-bracketed prompts and remove unused prompts. Supplied headings are permitted
-reuse; the evidence and explanation must be your own. Refer to short saved
-logs rather than pasting entire CI logs.
-
-Staff will not open your private GitHub repository. Save PR pages and CI
-runs as PDFs or screenshots, with short log excerpts, in `evidence/` and
-give their paths below alongside the URLs.
-
-Complete and commit this file with your other documentation before the final
-release checks. Record the final release hash, CI run and fresh-checkout outcome
-in the separately submitted `SUBMISSION.txt`, outside the repository, and
-submit the final CI run as a separate PDF or screenshot.
-
 ## 1. Starting point and Git review
 
 - Starting commit: c3c875024c28acb425c29986444617748083b2a5 
@@ -60,18 +44,15 @@ docker run --rm -v "$PWD:/work" -w /work calculator-batch:1.0 \
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: cef0478002c31e7eac4d33f2b86d104ed282ceb0
+- Test gate, image build and smoke-test outcomes: bash check.sh for test gate, podman build -t calculator:ci . for image build and bash scripts/smoke_test.sh calculator:ci for smoke test. Test gate outputs 13 passed, image build says podman image was built and smoke test says 4 successed, 2 failed
+- Smoke fixture and expected-output check: smoke input has 6 calculations, including 2 errors. smoke expected has the correct answers.
+- Failure handling: CI steps run in order and stops when one fails. A failed test is no image built.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 8b2fdd5 is the hash for testing. (HEAD -> main, origin/main, origin/HEAD) Merge pull request #20 from PrrixPrrix/lab10-deployment.
+- Documented setup and commands tried: Followed README.md -> Setup environment, bash check and hook setup, ran batch run, podman build and smoke tests
+- Outcome and any limitations: All commands worked. 13 Passed, 0 exit code for batch, podman image built and smoke test passed. Limitation of unable to run without python environment. Docker had to use chmod 0644
 
-The final fresh checkout must test the declared release commit. Record its
-outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
-and the final commit is tagged. Do not create another commit just to insert
-that commit's own hash or CI-run URL into this file.
+
