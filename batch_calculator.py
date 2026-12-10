@@ -16,11 +16,11 @@ def process_calculation(operation, a_text, b_text):
         a = float(a_text.strip())
         b = float(b_text.strip())
     except ValueError:
-        return ("ERROR", "", "INVALID_NUMBER")
+       return ("ERROR", "", "INVALID_NUMBER")
     if not (math.isfinite(a) and math.isfinite(b)):
         return ("ERROR", "", "INVALID_NUMBER")
     if op == "divide" and b == 0:
         return ("ERROR", "", "DIVISION_BY_ZERO")
-
     return("OK", operations[op](a, b), "")
 
+    raise NotImplementedError("Complete process_calculation for the coursework")
