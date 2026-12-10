@@ -1,0 +1,2 @@
+usage: batch_runner.py [-h] input output
+batch_runner.py: error: unrecognized arguments: results.csv

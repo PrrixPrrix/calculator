@@ -1,0 +1,12 @@
+STEP 1/5: FROM docker.io/library/python:3.12-slim
+STEP 2/5: WORKDIR /app
+--> 96c238b452ca
+STEP 3/5: COPY  calculator.py batch_calculator.py batch_runner.py ./
+--> a1221738e1e9
+STEP 4/5: RUN chmod 0644 calculator.py batch_calculator.py batch_runner.py
+--> 770271f9732a
+STEP 5/5: ENTRYPOINT ["python3", "batch_runner.py"]
+COMMIT calculator-batch:1.0
+--> 1ecece6c3517
+Successfully tagged localhost/calculator-batch:1.0
+1ecece6c35172bc3a271e6e2053ab6bcd6ec1f467bfaf3cdf2d102089357c969
